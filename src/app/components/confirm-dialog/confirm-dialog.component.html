@@ -1,0 +1,32 @@
+
+<h2 mat-dialog-title class="title">
+    <mat-icon class="warning-icon">warning</mat-icon>
+    Rechazo
+  </h2>
+  
+  <mat-dialog-content>
+    <p class="description">Seleccione el motivo del rechazo y escriba su comentario</p>
+  
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Motivo</mat-label>
+      <mat-select 
+        [(ngModel)]="selectedMotivo"
+        placeholder="Selecciona un Motivo"
+        >
+        <mat-option [value]="0">Todos los Motivos</mat-option>
+            @for (option of listDistribuidores; track option) {
+            <mat-option [value]="option.value">{{ option.text }}</mat-option>
+            }
+      </mat-select>
+    </mat-form-field>
+  
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Comentario</mat-label>
+      <input matInput [(ngModel)]="comentario" placeholder="Escribe un comentario">
+    </mat-form-field>
+  </mat-dialog-content>
+  
+  <mat-dialog-actions align="end">
+    <button mat-button class="cancel-btn" (click)="onCancel()">Cancelar</button>
+    <button mat-button class="confirm-btn" (click)="onConfirm()" cdkFocusInitial>Ok</button>
+  </mat-dialog-actions>

@@ -1,0 +1,55 @@
+<h6 class="titles">Registro de vista</h6>
+<form [formGroup]="stateForm">
+    <mat-form-field class="custom-class" *ngIf="userInformation">
+        <mat-label>Nombre del colaborador:</mat-label>
+        <input matInput formControlName="collaborator">
+    </mat-form-field>
+    <div class="group-container" *ngIf="userGroupDTO">
+        <label>{{ userGroupDTO.length > 1 ? 'Grupos:':'Grupo:' }}</label>
+        <label *ngFor="let group of userGroupDTO; let i = index">{{ i > 0 ? ', ':'' }} {{ group.nb_grupo }}</label>
+    </div>
+
+    <mat-radio-group formControlName="selectionType" class="custom-radio-group" (change)="onSelectionChange($event)">
+        <mat-label>Su visita está dirigida a:</mat-label>
+        <mat-radio-button *ngFor="let type of entityTypes" [value]="type.cd_Id.toString()">
+            {{ type.nb_nombre }}
+        </mat-radio-button>
+    </mat-radio-group>
+
+    <mat-form-field class="custom-class">
+        <mat-label *ngIf="selectedEntityType">Nombre del {{selectedEntityType.nb_nombre}}:</mat-label>
+        <input type="text" matInput formControlName="entityType" [matAutocomplete]="autoGroup">
+        <mat-autocomplete #autoGroup="matAutocomplete">
+            <mat-option [value]="entidad.nb_Nombre" [value]="entidad.nb_Nombre"
+                *ngFor="let entidad of groupEntity | async" (onSelectionChange)="onEntitySelected(entidad)">
+                {{entidad.nb_Nombre}}</mat-option>
+        </mat-autocomplete>
+    </mat-form-field>
+
+    <mat-form-field *ngIf="selectedEntity && selectedEntity.tp_TipoEntidad === 1">
+        <mat-label>Sucursal</mat-label>
+        <mat-select formControlName="branch">
+            @for (branch of branchsByEntity; track branch) {
+            <mat-option [value]="branch.cd_Sucursal">{{branch.nb_Sucursal}}</mat-option>
+            }
+        </mat-select>
+    </mat-form-field>
+
+    <mat-form-field class="custom-class">
+        <mat-label>Fecha de su visita:</mat-label>
+        <input matInput [matDatepicker]="picker" formControlName="dateField" 
+               (dateChange)="onDateChange($event);" name="fecha"
+               [min]="minDate" [max]="maxDate" placeholder="Fecha de su visita">
+        <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+        <mat-datepicker #picker (closed)="onDatepickerClosed()"></mat-datepicker>
+    </mat-form-field>
+      
+    <mat-form-field class="custom-class">
+        <mat-label>Motivo de su visita:</mat-label>
+        <textarea matInput formControlName="reason" rows="4" placeholder="Motivo de su visita"></textarea>
+    </mat-form-field>
+
+    <div class="button-container">
+        <button class="bg-primary-color" mat-flat-button (click)="guardar()">Guardar</button>
+    </div>
+</form>

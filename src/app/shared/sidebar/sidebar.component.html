@@ -1,0 +1,70 @@
+<!-- es una barra lateral de menu -->
+<div class="navbar-minimize">
+  <button (click)="minimizeSidebar()" class="btn btn-fab btn-round">
+    <i class="visible-on-sidebar-regular fa fa-chevron-circle-left" aria-hidden="true"></i>
+    <i class="visible-on-sidebar-mini fa fa-chevron-circle-right" aria-hidden="true"></i>
+  </button>
+</div>
+
+<div class='sidebar-wrapper'>
+  <ul class='nav'>
+    <li routerLinkActive='active' *ngFor='let menuitem of menuItems; let i = index' class='nav-item'>
+      <!--If is a single link-->
+      <a (click)="openDetailInNewTab(menuitem)" *ngIf='menuitem.type === "BOTON"' class='nav-link'
+        #menuElement [id]="menuitem.appCode"
+        (keydown.enter)="openDetailInNewTab(menuitem)" tabindex="0">
+        <div class='icon-container'>
+          <ng-container *ngIf="menuitem.presentationType === 'IMAGE' && menuitem.image; else checkIcon">
+            <img [src]="menuitem.image" alt="Imagen" class="icon-image">
+          </ng-container>
+          <ng-template #checkIcon>
+            <ng-container *ngIf="menuitem.presentationType === 'ICONO' && menuitem.icon; else defaultContent">
+              <i [ngClass]="menuitem.icon"></i>
+            </ng-container>
+          </ng-template>
+          <ng-template #defaultContent>
+            <span>
+              {{menuitem.initials ? menuitem.initials : 'AA'}}
+            </span>
+          </ng-template>
+        </div>
+        <div class="label-menu">{{menuitem.application}}
+        </div>
+      </a>
+
+      <hr *ngIf="menuitem.type === 'MENU' && i > 0 &&  menuItems[i-1].type === 'BOTON'" class="hr-custom-color">
+
+      <!--If it have a submenu-->
+      <a (click)='toggleMenu(menuitem)' *ngIf='menuitem.type === "MENU"' class='nav-link menu-mini'
+        #menuElement [id]="menuitem.appCode"
+        (keydown.enter)="toggleMenu(menuitem)" tabindex="0" [ngClass]="{'active': menuitem.isOpen}">
+        <div class='icon-container'>
+          <ng-container *ngIf="menuitem.presentationType === 'IMAGE' && menuitem.image; else checkIcon">
+            <img [src]="menuitem.image" alt="Imagen" class="icon-image">
+          </ng-container>
+          <ng-template #checkIcon>
+            <ng-container *ngIf="menuitem.presentationType === 'ICONO' && menuitem.icon; else defaultContent">
+              <i [ngClass]="menuitem.icon"></i>
+            </ng-container>
+          </ng-template>
+          <ng-template #defaultContent>
+            <span>
+              {{menuitem.initials ? menuitem.initials : 'AA'}}
+            </span>
+          </ng-template>
+        </div>
+        <div class="label-menu">{{menuitem.application}}</div>
+        <div class="iconn bloque"><mat-icon aria-hidden="false"
+            fontIcon="{{!menuitem.isOpen ? 'arrow_drop_down' : 'arrow_drop_up'}}"></mat-icon></div>
+      </a>
+
+
+      <!--Display the submenu items-->
+      <div class="nav-sub bloque">
+        <app-menu style="width: 100%;" [class.collapse]='!menuitem.isOpen' *ngIf='menuitem.type === "MENU"'
+          [menuitems]="menuitem.menuItems" [application]="getAplicacion(menuitem)"></app-menu>
+      </div>
+    </li>
+  </ul>
+</div>
+<div class='spinner' *ngIf="cargando"></div>

@@ -1,0 +1,46 @@
+@import '../../../assets/scss/core/variables';
+
+.titles {
+    font-family: $font-family-international-medium;
+}
+
+form {
+    margin: 30px;
+    min-width: 150px;
+    max-width: 750px;
+    font-family: $font-family-international-text;
+}
+
+.custom-radio-group {
+    display: flex;
+    flex-direction: column;
+    margin: 10px;
+}
+
+.group-container {
+    text-align: right;
+    padding-top: 0px;
+    margin-top: -15px;
+    font-family: $font-family-international-text;
+}
+
+.button-container {
+    text-align: right;
+    font-family: $font-family-international-text;
+}
+
+.bg-primary-color {
+    background-color: $brand-primary !important;
+}
+
+.custom-class input[disabled] {
+    color: #000000;
+}
+
+.cdk-overlay-pane {
+    pointer-events: none !important;
+}
+
+.cdk-overlay-backdrop {
+    pointer-events: auto !important;
+}

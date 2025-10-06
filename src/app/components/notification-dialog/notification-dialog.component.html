@@ -1,0 +1,60 @@
+<br />
+<h2 mat-dialog-title class="title">
+  <!-- <mat-icon class="warning-icon">warning</mat-icon> -->
+  Nueva notificación
+</h2>
+
+<mat-dialog-content>
+  <p class="description">Seleccione el tipo de notificación, el distribuidor y el destinatario para generar la
+    configuración</p>
+
+  <mat-form-field>
+    <mat-label>Notificación</mat-label>
+    <mat-select [(ngModel)]="selectedNotificacion" (selectionChange)="onSelectChangeNotification($event.value)"
+      placeholder="Selecciona una notificacion" name="notificacion" #notificacionModel="ngModel" required>
+      <mat-option [value]="0">Todos las notificaciones</mat-option>
+      @for (option of listNotificacion; track option) {
+      <mat-option [value]="option.value">{{ option.text }}</mat-option>
+      }
+    </mat-select>
+    <mat-error *ngIf="notificacionModel.invalid && (notificacionModel.touched || notificacionModel.dirty)">
+      Este campo es obligatorio
+    </mat-error>
+  </mat-form-field>
+
+  <mat-form-field>
+    <mat-label>Distribuidor</mat-label>
+    <mat-select [(ngModel)]="selectedDistribuidor" placeholder="Selecciona un distribuidor" name="distribuidor"
+      #distribuidorModel="ngModel" required>
+      <mat-option [value]="0">Todos los distribuidores</mat-option>
+      @for (option of listDistribuidores; track option) {
+      <mat-option [value]="option.value">{{ option.text }}</mat-option>
+      }
+    </mat-select>
+    <mat-error *ngIf="distribuidorModel.invalid && (distribuidorModel.touched || distribuidorModel.dirty)">
+      Este campo es obligatorio
+    </mat-error>
+  </mat-form-field>
+
+  <mat-form-field>
+    <mat-label>Destinatario</mat-label>
+    <mat-select [(ngModel)]="selectedDestinatario" placeholder="Selecciona un destinatario" name="destinatario"
+      #destinatarioModel="ngModel" required>
+      <mat-option [value]="0">Todos los destinatarios</mat-option>
+      @for (option of listDestinatario; track option) {
+      <mat-option [value]="option.value">{{ option.text }}</mat-option>
+      }
+    </mat-select>
+    <mat-error *ngIf="destinatarioModel.invalid && (destinatarioModel.touched || destinatarioModel.dirty)">
+      Este campo es obligatorio
+    </mat-error>
+  </mat-form-field>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button class="cancel-btn" (click)="onCancel()">Cancelar</button>
+  <!-- <button mat-button class="confirm-btn" (click)="onConfirm()" cdkFocusInitial>Ok</button> -->
+  <button mat-button class="confirm-btn" (click)="onConfirm()"  [disabled]="!notificacionModel.valid || !distribuidorModel.valid || !destinatarioModel.valid" cdkFocusInitial>
+    Ok
+  </button>
+</mat-dialog-actions>

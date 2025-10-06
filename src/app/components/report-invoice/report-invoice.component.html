@@ -1,0 +1,582 @@
+<mat-card>
+  <form [formGroup]="stateForm">
+    <div class="form-container" style="padding-bottom: 10px !important">
+      <button mat-icon-button (click)="toggleCollapse()" class="toggle-button">
+        <!--class="btn" [ngClass]="isCollapsed ? 'btn-danger' : 'btn-primary'"-->
+        <!--<mat-icon>{{isCollapsed ? 'close': 'filter_list'}}</mat-icon>-->
+        <i
+          [ngClass]="
+            isCollapsed
+              ? 'fa fa-chevron-circle-up'
+              : 'fa fa-chevron-circle-down'
+          "
+        ></i>
+
+        <!--{{ isCollapsed ? 'Ocultar Filtros' : 'Mostrar Filtros' }}-->
+      </button>
+    </div>
+    <div
+      class="form-container-relative"
+      [@fadeInOut]="isCollapsed ? 'visible' : 'hidden'"
+      *ngIf="isCollapsed"
+    >
+      <div class="form-fields">
+        <mat-form-field>
+          <mat-label>Distribuidor</mat-label>
+          <mat-select
+            formControlName="distribuidorSelect"
+            [(ngModel)]="selectedDistribuidor"
+            (selectionChange)="onSelectChangeDealer($event)"
+            placeholder="Selecciona un distribuidor"
+          >
+            <mat-option [value]="0">Todos los distribuidores</mat-option>
+            @for (option of listDistribuidores; track option) {
+            <mat-option [value]="option.value">{{ option.text }}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+      
+        <mat-form-field>
+          <mat-label>Sucursal</mat-label>
+          <mat-select
+            formControlName="sucursalSelect"
+            [(ngModel)]="selectedBranch"
+            placeholder="Selecciona una sucursal"
+          >
+            <mat-option [value]="-1">Todas las sucursales</mat-option>
+            @for (option of listBranch; track option) {
+            <mat-option [value]="option.value">{{ option.text }}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field>
+          <mat-label>Año</mat-label>
+          <mat-select
+            formControlName="yearSelect"
+            (selectionChange)="onYearChange($event.value)"
+          >
+            <mat-option [value]="0">Todos los años</mat-option>
+            @for (option of listYears; track option) {
+            <mat-option [value]="option.value">{{ option.text }}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field>
+          <mat-label>Semana</mat-label>
+          <mat-select
+            formControlName="semanaSelect"
+            [(ngModel)]="selectedWeek"
+            (selectionChange)="onWeekChange($event.value)"
+          >
+            <mat-option [value]="0">Todas las semanas</mat-option>
+            @for (option of listWeeks; track option) {
+            <mat-option [value]="option.value">{{ option.text }}</mat-option>
+            }
+          </mat-select>
+          <button
+            mat-icon-button
+            matSuffix
+            [matTooltip]="weekRangeTooltip"
+            matTooltipPosition="above"
+            disableRipple
+            [disabled]="selectedWeek === 0"
+            style="font-size: 12px; color: #1976d2"
+          >
+            <mat-icon>info</mat-icon>
+          </button>
+        </mat-form-field>
+
+        <!-- <mat-form-field>
+          <mat-label>Codigo de garantía</mat-label>
+          <mat-select
+            formControlName="wcSelect"
+            multiple
+            (selectionChange)="onWcSelectionChange($event)"
+          >
+            <mat-option [value]="0">Todos los codigos de garantía</mat-option>
+            @for (option of listWcs; track option) {
+            <mat-option [value]="option.value">{{ option.text }}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field> -->
+
+        <mat-form-field>
+          <mat-label>Estatus</mat-label>
+          <mat-select
+            formControlName="estatusSelect"
+            [(ngModel)]="selectedStatus"
+            (selectionChange)="validateToExport()"
+          >
+            <mat-option [value]="0">Todos los estatus</mat-option>
+            @for (option of listStatus; track option) {
+            <mat-option [value]="option.value">{{ option.text }}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+      </div>
+      
+    </div>
+
+    <div
+      class="form-container"
+      [@fadeInOut]="isCollapsed ? 'visible' : 'hidden'"
+      *ngIf="isCollapsed"
+    >
+      <div class="custom-button-container">
+        <mat-form-field class="filter-input">
+          <mat-label class="mat-tab-label">Filtrar</mat-label>
+          <input
+            matInput
+            formControlName="filterInput"
+            [(ngModel)]="filterValue"
+            (keyup)="applyfilter($event)"
+            placeholder="Filtrar..."
+          />
+        </mat-form-field>
+        <!-- Botón de tooltip -->
+
+        <!-- <button
+          mat-icon-button
+          matTooltip={{toolTipFiltros}}
+          matTooltipPosition="above"
+          style="margin-left: 8px; color: #1976d2"
+          *ngIf="profileUser === 'Distribuidor'"
+          disableRipple
+        >
+          <mat-icon>info</mat-icon>
+      </button> -->
+      </div>
+      <div class="filter-container">
+        <div class="btn-toolbar d-flex flex-wrap gap-2 mt-2 mt-md-0">
+          <button
+            mat-raised-button
+            color="accent"
+            (click)="btnFiltrar()"
+            matTooltip="Consultar datos según los filtros"
+            [disabled]="isDisabledControls"
+          >
+            <mat-icon>search</mat-icon>
+            <span class="ml-1">Consultar</span>
+          </button>
+
+          <button
+            mat-raised-button
+            color="warn"
+            (click)="initialLoad()"
+            matTooltip="Limpiar filtros y datos"
+          >
+            <mat-icon>clear</mat-icon>
+            <span class="ml-1">Limpiar</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <mat-tab-group mat-stretch-tabs="false" (selectedTabChange)="onChangeTab($event)">
+      <mat-tab
+        label="Informar facturas con excel"
+        *ngIf="profileUser === 'Distribuidor'"
+      >
+        <div
+          class="form-container"
+          [@fadeInOut]="isCollapsed ? 'visible' : 'hidden'"
+          *ngIf="isCollapsed"
+        >
+          <div class="custom-button-container">
+            <mat-card class="upload-container">
+              <input
+                class="btn btn-success"
+                type="file"
+                #fileInput
+                (change)="onFileChange($event)"
+                accept=".xlsx, .xls"
+                hidden
+              />
+              <div class="button-group">
+                <!-- Botón para subir archivo -->
+
+                <button
+                  class="btn btn-success"
+                  (click)="fileInput.click()"
+                  matTooltip="Carga el archivo excel con los reclamos aprobados y las facturas asociadas"
+                  matTooltipPosition="above"
+                >
+                  <mat-icon>cloud_upload</mat-icon>
+                </button>
+                <!-- Botón para procesar archivo -->
+
+                <button
+                  class="btn btn-danger"
+                  (click)="procesarArchivo()"
+                  [disabled]="!isButtonProcessEnabled"
+                  matTooltip="Procesar Datos"
+                  matTooltipPosition="above"
+                >
+                  <mat-icon>play_arrow</mat-icon>
+                </button>
+              </div>
+            </mat-card>
+          </div>
+          <div class="filter-container"></div>
+        </div>
+        <div class="form-container">
+          <table
+            mat-table
+            [dataSource]="listMultipleMatDataSource"
+            class="custom-table"
+            matSort
+          >
+            <ng-container matColumnDef="id">
+              <th mat-header-cell *matHeaderCellDef>ID</th>
+              <td mat-cell *matCellDef="let element">{{ element.id }}</td>
+            </ng-container>
+            <ng-container matColumnDef="delaer">
+              <th mat-header-cell *matHeaderCellDef mat-sort-header>
+                Distribuidor
+              </th>
+              <td mat-cell *matCellDef="let element">{{ element.dealer }}</td>
+            </ng-container>
+
+            <ng-container matColumnDef="branch">
+              <th mat-header-cell *matHeaderCellDef>Sucursal</th>
+              <td mat-cell *matCellDef="let element">{{ element.branch }}</td>
+            </ng-container>
+
+            <!-- <ng-container matColumnDef="gfx">
+              <th mat-header-cell *matHeaderCellDef>Gfx</th>
+              <td mat-cell *matCellDef="let element">{{ element.gfx }}</td>
+            </ng-container> -->
+
+            <ng-container matColumnDef="weekMonthYear">
+              <th mat-header-cell *matHeaderCellDef>Semana</th>
+              <td mat-cell *matCellDef="let element">
+                {{ element.weekMonthYear }}
+              </td>
+            </ng-container>
+
+            <ng-container matColumnDef="claim">
+              <th mat-header-cell *matHeaderCellDef>Reclamo</th>
+              <td mat-cell *matCellDef="let element">{{ element.claim }}</td>
+            </ng-container>
+
+            <ng-container matColumnDef="vin">
+              <th mat-header-cell *matHeaderCellDef>VIN</th>
+              <td mat-cell *matCellDef="let element">{{ element.vin }}</td>
+            </ng-container>
+
+            <ng-container matColumnDef="wc">
+              <th mat-header-cell *matHeaderCellDef>WC</th>
+              <td mat-cell *matCellDef="let element">{{ element.wc }}</td>
+            </ng-container>
+
+            <ng-container matColumnDef="description">
+              <th mat-header-cell *matHeaderCellDef>Descripción</th>
+              <td mat-cell *matCellDef="let element">
+                {{ element.description }}
+              </td>
+            </ng-container>
+
+            <ng-container matColumnDef="subtotal">
+              <th mat-header-cell *matHeaderCellDef>Subtotal</th>
+              <td mat-cell *matCellDef="let element">
+                {{ element.subtotal | currency : "MXN" : "symbol" : "1.2-2" }}
+              </td>
+            </ng-container>
+
+            <ng-container matColumnDef="idPortal">
+              <th mat-header-cell *matHeaderCellDef>Id Portal</th>
+              <td mat-cell *matCellDef="let element">
+                {{ element.idPortal }}
+              </td>
+            </ng-container>
+
+            <ng-container matColumnDef="factura">
+              <th mat-header-cell *matHeaderCellDef>Factura</th>
+              <td mat-cell *matCellDef="let element">
+                {{ element.factura }}
+              </td>
+            </ng-container>
+
+            <ng-container matColumnDef="acuse">
+              <th mat-header-cell *matHeaderCellDef>Acuse</th>
+              <td mat-cell *matCellDef="let element">
+                {{ element.acuse }}
+              </td>
+            </ng-container>
+
+            <ng-container matColumnDef="comentarios">
+              <th mat-header-cell *matHeaderCellDef>Comentarios</th>
+              <td mat-cell *matCellDef="let element">
+                {{ element.status }}
+              </td>
+            </ng-container>
+
+            <tr mat-header-row *matHeaderRowDef="displayedColumnsMC"></tr>
+            <tr mat-row *matRowDef="let row; columns: displayedColumnsMC"></tr>
+          </table>
+
+          <mat-paginator
+            #paginator
+            [pageSizeOptions]="[5, 10, 20]"
+            showFirstLastButtons
+            aria-label="Select page of periodic elements"
+          >
+          </mat-paginator>
+        </div>
+      </mat-tab>
+      <mat-tab label="{{ NOMBRELABEL }}">
+        <!-- Aqui va la tabla -->
+        <div class="form-container">
+          <div class="custom-button-container">
+            <button
+              class="btn btn-danger"
+              (click)="processOneToOne()"
+              [disabled]="!isButtonProcessTableEnabled"
+              matTooltip="Procesar Datos"
+              matTooltipPosition="above"
+            >
+              <mat-icon>play_arrow</mat-icon>
+            </button>
+          </div>
+        </div>
+        <div class="form-container">
+          <table
+            mat-table
+            [dataSource]="dataSourceOneToOne"
+            class="custom-table"
+            matSort
+          >
+            <ng-container matColumnDef="id">
+              <th mat-header-cell *matHeaderCellDef>ID</th>
+              <td mat-cell *matCellDef="let element">{{ element.id }}</td>
+            </ng-container>
+            <ng-container matColumnDef="dealer">
+              <th mat-header-cell *matHeaderCellDef>Distribuidor</th>
+              <td mat-cell *matCellDef="let element">{{ element.dealer }}</td>
+            </ng-container>
+            <ng-container matColumnDef="branch">
+              <th mat-header-cell *matHeaderCellDef>Sucursal</th>
+              <td mat-cell *matCellDef="let element">{{ element.branch }}</td>
+            </ng-container>
+
+            <ng-container matColumnDef="wc">
+              <th mat-header-cell *matHeaderCellDef>WC</th>
+              <td mat-cell *matCellDef="let element">{{ element.wc }}</td>
+            </ng-container>
+
+            <ng-container matColumnDef="description">
+              <th mat-header-cell *matHeaderCellDef>Descripción</th>
+              <td mat-cell *matCellDef="let element">
+                {{ element.description }}
+              </td>
+            </ng-container>
+
+            <ng-container matColumnDef="subtotal">
+              <th mat-header-cell *matHeaderCellDef>Subtotal</th>
+              <td mat-cell *matCellDef="let element">
+                {{ element.subtotal | currency : "MXN" : "symbol" : "1.2-2" }}
+              </td>
+            </ng-container>
+
+            <ng-container matColumnDef="weekMonthYear">
+              <th mat-header-cell *matHeaderCellDef>Semana</th>
+              <td mat-cell *matCellDef="let element">
+                {{ element.weekMonthYear }}
+              </td>
+            </ng-container>
+            <ng-container matColumnDef="claim">
+              <th mat-header-cell *matHeaderCellDef>Reclamo</th>
+              <td mat-cell *matCellDef="let element">{{ element.claim }}</td>
+            </ng-container>
+            <ng-container matColumnDef="vin">
+              <th mat-header-cell *matHeaderCellDef>VIN</th>
+              <td mat-cell *matCellDef="let element">{{ element.vin }}</td>
+            </ng-container>
+
+            <ng-container matColumnDef="idPortal">
+              <th mat-header-cell *matHeaderCellDef>Id Portal</th>
+              <td mat-cell *matCellDef="let element">
+                <input
+                  class="custom-input-edit"
+                  *ngIf="editingRow === element"
+                  [(ngModel)]="editingRow.idPortal"
+                  [ngModelOptions]="{ standalone: true }"
+                />
+                <span *ngIf="editingRow !== element">{{
+                  element.idPortal
+                }}</span>
+              </td>
+            </ng-container>
+            <ng-container matColumnDef="factura">
+              <th mat-header-cell *matHeaderCellDef>Factura</th>
+              <td mat-cell *matCellDef="let element">
+                <input
+                  class="custom-input-edit"
+                  *ngIf="editingRow === element"
+                  [(ngModel)]="editingRow.factura"
+                  [ngModelOptions]="{ standalone: true }"
+                />
+                <span *ngIf="editingRow !== element">{{
+                  element.factura
+                }}</span>
+              </td>
+            </ng-container>
+            <ng-container matColumnDef="acuse">
+              <th mat-header-cell *matHeaderCellDef>Acuse</th>
+              <td mat-cell *matCellDef="let element">
+                <input
+                  class="custom-input-edit"
+                  *ngIf="editingRow === element"
+                  [(ngModel)]="editingRow.acuse"
+                  [ngModelOptions]="{ standalone: true }"
+                />
+                <span *ngIf="editingRow !== element">{{ element.acuse }}</span>
+              </td>
+            </ng-container>
+
+            <ng-container matColumnDef="status">
+              <th mat-header-cell *matHeaderCellDef>Estatus</th>
+              <td mat-cell *matCellDef="let element">{{ element.status }}</td>
+            </ng-container>
+            <ng-container matColumnDef="actions">
+              <th mat-header-cell *matHeaderCellDef>Acciones</th>
+              <td mat-cell *matCellDef="let element">
+                <button
+                  mat-button
+                  *ngIf="editingRow !== element"
+                  (click)="editRow(element)"
+                >
+                  ✏️
+                </button>
+                <button
+                  mat-button
+                  *ngIf="editingRow === element"
+                  (click)="saveChanges(element)"
+                >
+                  ✔️
+                </button>
+              </td>
+            </ng-container>
+            <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+            <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+          </table>
+
+          <mat-paginator
+            #paginatorOne
+            [pageSizeOptions]="[5, 10, 50]"
+            showFirstLastButtons
+            aria-label="Select page of periodic elements"
+          >
+          </mat-paginator>
+        </div>
+      </mat-tab>
+      <mat-tab
+        label="Facturas informadas"
+        *ngIf="profileUser === 'Distribuidor'"
+      >
+        <div class="form-container">
+          <table
+            mat-table
+            [dataSource]="listDatasourceInfo"
+            class="custom-table"
+            matSort
+          >
+            <ng-container matColumnDef="id">
+              <th mat-header-cell *matHeaderCellDef>ID</th>
+              <td mat-cell *matCellDef="let element">{{ element.id }}</td>
+            </ng-container>
+            <ng-container matColumnDef="delaer">
+              <th mat-header-cell *matHeaderCellDef mat-sort-header>
+                Distribuidor
+              </th>
+              <td mat-cell *matCellDef="let element">{{ element.dealer }}</td>
+            </ng-container>
+
+            <ng-container matColumnDef="branch">
+              <th mat-header-cell *matHeaderCellDef>Sucursal</th>
+              <td mat-cell *matCellDef="let element">{{ element.branch }}</td>
+            </ng-container>
+
+            <ng-container matColumnDef="weekMonthYear">
+              <th mat-header-cell *matHeaderCellDef>Semana</th>
+              <td mat-cell *matCellDef="let element">
+                {{ element.weekMonthYear }}
+              </td>
+            </ng-container>
+
+            <ng-container matColumnDef="claim">
+              <th mat-header-cell *matHeaderCellDef>Reclamo</th>
+              <td mat-cell *matCellDef="let element">{{ element.claim }}</td>
+            </ng-container>
+
+            <ng-container matColumnDef="vin">
+              <th mat-header-cell *matHeaderCellDef>VIN</th>
+              <td mat-cell *matCellDef="let element">{{ element.vin }}</td>
+            </ng-container>
+
+            <ng-container matColumnDef="wc">
+              <th mat-header-cell *matHeaderCellDef>WC</th>
+              <td mat-cell *matCellDef="let element">{{ element.wc }}</td>
+            </ng-container>
+
+            <ng-container matColumnDef="description">
+              <th mat-header-cell *matHeaderCellDef>Descripción</th>
+              <td mat-cell *matCellDef="let element">
+                {{ element.description }}
+              </td>
+            </ng-container>
+
+            <ng-container matColumnDef="subtotal">
+              <th mat-header-cell *matHeaderCellDef>Subtotal</th>
+              <td mat-cell *matCellDef="let element">
+                {{ element.subtotal | currency : "MXN" : "symbol" : "1.2-2" }}
+              </td>
+            </ng-container>
+
+            <ng-container matColumnDef="idPortal">
+              <th mat-header-cell *matHeaderCellDef>Id Portal</th>
+              <td mat-cell *matCellDef="let element">
+                {{ element.idPortal }}
+              </td>
+            </ng-container>
+
+            <ng-container matColumnDef="factura">
+              <th mat-header-cell *matHeaderCellDef>Factura</th>
+              <td mat-cell *matCellDef="let element">
+                {{ element.factura }}
+              </td>
+            </ng-container>
+
+            <ng-container matColumnDef="acuse">
+              <th mat-header-cell *matHeaderCellDef>Acuse</th>
+              <td mat-cell *matCellDef="let element">
+                {{ element.acuse }}
+              </td>
+            </ng-container>
+
+            <ng-container matColumnDef="status">
+              <th mat-header-cell *matHeaderCellDef>Estatus</th>
+              <td mat-cell *matCellDef="let element">{{ element.status }}</td>
+            </ng-container>
+
+            <tr mat-header-row *matHeaderRowDef="displayedColumnsInfo"></tr>
+            <tr
+              mat-row
+              *matRowDef="let row; columns: displayedColumnsInfo"
+            ></tr>
+          </table>
+
+          <mat-paginator
+            #paginatorInfo
+            [pageSizeOptions]="[5, 10, 20]"
+            showFirstLastButtons
+            aria-label="Select page of periodic elements"
+          >
+          </mat-paginator>
+        </div>
+      </mat-tab>
+    </mat-tab-group>
+  </form>
+</mat-card>

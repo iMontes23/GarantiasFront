@@ -1,0 +1,84 @@
+<form [formGroup]="stateForm">
+  <div class="form-container">
+    <table
+      mat-table
+      [dataSource]="dataSource"
+      class="mat-elevation-z8 custom-table"
+    >
+      <ng-container matColumnDef="cd_Warranty_Code">
+        <th mat-header-cell *matHeaderCellDef>ID</th>
+        <td mat-cell *matCellDef="let element">
+          {{ element.cd_Warranty_Code }}
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="nb_Warranty_Code">
+        <th mat-header-cell *matHeaderCellDef>Codigo de garantía</th>
+        <td mat-cell *matCellDef="let element">
+          {{ element.nb_Warranty_Code }}
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="nb_Account">
+        <th mat-header-cell *matHeaderCellDef>Cuenta</th>
+        <td mat-cell *matCellDef="let element; let i = index">
+          <input
+            *ngIf="editingIndex === i"
+            [formControl]="editingControls[i]"
+            class="input-edit"
+          />
+          <span *ngIf="editingIndex !== i">{{ element.nb_Account }}</span>
+          <div
+            *ngIf="editingControls[i]?.invalid && editingControls[i]?.touched"
+            class="error-message"
+          >
+            La cuenta debe tener exactamente 10 dígitos.
+          </div>
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="actions">
+        <th mat-header-cell *matHeaderCellDef>Acciones</th>
+        <td
+          mat-cell
+          *matCellDef="let element; let i = index"
+        >
+          <button
+            mat-icon-button
+            class="btn"
+            color="primary"
+            *ngIf="editingIndex !== i"
+            (click)="startEditing(i, element.nb_Account)"
+          >
+            <!-- <mat-icon>edit</mat-icon> -->
+            ✏️
+          </button>
+          <button
+            mat-icon-button
+            color="accent"
+            *ngIf="editingIndex === i"
+            (click)="saveEdit(element, i)"
+            [disabled]="!editingControls[i] || editingControls[i].invalid"
+          >✔️
+            <!-- <mat-icon>check</mat-icon> -->
+          </button>
+          <button
+            mat-icon-button
+            class="btn-danger"
+            color="warn"
+            *ngIf="editingIndex === i"
+            (click)="cancelEdit(i)"
+          >❌
+            <!-- <mat-icon>close</mat-icon> -->
+          </button>
+        </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr
+        mat-row
+        *matRowDef="let row; columns: displayedColumns; trackBy: trackByIndex"
+      ></tr>
+    </table>
+  </div>
+</form>

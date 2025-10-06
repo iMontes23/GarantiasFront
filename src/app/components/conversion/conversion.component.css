@@ -1,0 +1,48 @@
+:root { 
+    --brand-primary: #FF7144; 
+    --brand-gray: #44444433; 
+    --brand-gray-2: #c7c7c7; 
+    --brand-white: #F2F2F2; 
+    --brand-accent: #FF7144; 
+    --brand-info: #00BCD4; 
+    --brand-success: #4CAF50; 
+    --brand-warning: #FF9800; 
+    --brand-danger: #F44336; 
+    --brand-rose: #E91E63;
+    --brand-inverse: #000000; 
+} 
+
+.toggle-button {
+  color: #ff7144;
+  font-size: 26px !important;
+  position: absolute;
+  transition: all 0.3s ease-in-out;
+  top: -10px;
+  right: -10px;
+  border-radius: 50%;
+  border: none;
+  font-size: 24px;
+  height: 41px;
+  min-width: 41px;
+  width: 41px;
+  padding: 0;
+  overflow: hidden;
+  box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.2);
+}
+
+.toggle-button:hover {
+  transform: scale(1.1);
+}
+
+.toggle-button mat-icon {
+  font-size: 48px;
+}
+
+.btn-approve {
+  background-color: #39843c;
+  color: white;
+  border: none;
+  border-radius: 30%;
+  padding: 6px;
+  transition: background-color 0.3s ease, transform 0.2s ease-in-out;
+}

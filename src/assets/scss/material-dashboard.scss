@@ -1,0 +1,99 @@
+
+// Custom Theming for Angular Material
+// For more information: https://material.angular.io/guide/theming
+@use '@angular/material' as mat;
+// Plus imports for other components in your app.
+
+// Include the common styles for Angular Material. We include this here so that you only
+// have to load a single css file for Angular Material in your app.
+// Be sure that you only ever include this mixin once!
+@include mat.core();
+
+// Define the theme object.
+$PortalAplicaciones-theme: mat.define-theme((
+  color: (
+    theme-type: light,
+    primary: mat.$azure-palette,
+    tertiary: mat.$blue-palette,
+  ),
+  density: (
+    scale: 0,
+  )
+));
+
+// Include theme styles for core and each component used in your app.
+// Alternatively, you can import and @include the theme mixins for each component
+// that you are using.
+:root {
+  @include mat.all-component-themes($PortalAplicaciones-theme);
+}
+
+// Comment out the line below if you want to use the pre-defined typography utility classes.
+// For more information: https://material.angular.io/guide/typography#using-typography-styles-in-your-application.
+// @include mat.typography-hierarchy($PortalAplicaciones-theme);
+
+// Comment out the line below if you want to use the deprecated `color` inputs.
+// @include mat.color-variants-backwards-compatibility($PortalAplicaciones-theme);
+ @import "core/variables";
+ @import "core/mixins";
+
+ @import "core/reboot";
+
+// Core Components
+@import "core/layout";
+@import "core/buttons";
+@import "core/checkboxes";
+@import "dashboard/cards";
+@import "core/custom-forms";
+@import "core/switches";
+@import "core/radios";
+@import "core/carousel";
+@import "dashboard/forms";
+@import "core/input-group";
+@import "core/list-group";
+@import "core/nav";
+@import "core/images";
+@import "dashboard/navbar";
+@import "core/badges";
+@import "dashboard/alerts";
+@import "core/pagination";
+@import "core/pills";
+@import "core/info-areas";
+@import "core/type";
+@import "core/tabs";
+@import "core/footers";
+@import "core/tooltip";
+@import "core/popover";
+@import "core/modal";
+@import "core/dropdown";
+@import "core/headers";
+@import "core/drawer";
+@import "core/progress";
+@import "core/togglebutton";
+@import "core/ripples";
+@import "dashboard/rtl";
+@import "dashboard/sidebar-and-main-panel";
+@import "dashboard/timeline";
+@import "dashboard/fixed-plugin";
+@import "dashboard/tables";
+@import "dashboard/misc";
+@import "dashboard/pages";
+
+ // Components for PRO
+ @import "dashboard/social-buttons";
+ @import "dashboard/fileupload";
+
+ //plugin css
+ @import "plugins/plugin-nouislider";
+ @import "plugins/animate";
+ @import "plugins/sweetalert2";
+ // @import "plugins/datatables.net";
+ @import "plugins/jquery.jvectormap";
+ @import "plugins/plugin-datetime-picker";
+ @import "plugins/fullcalendar";
+
+ @import "plugins/select-bootstrap";
+ @import "plugins/perfect-scrollbar";
+ @import "plugins/plugin-tagsinput";
+
+

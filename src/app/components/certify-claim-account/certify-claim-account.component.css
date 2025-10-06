@@ -1,0 +1,363 @@
+.body {
+  font-size: 11px !important;
+}
+
+.form-container {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  flex-wrap: wrap !important;
+  padding-left: 10px !important;
+  padding-right: 10px !important;
+}
+
+/* .form-fields {
+  display: flex;
+  align-items: flex-start;
+}
+
+.form-fields .mat-radio-button {
+  margin: 0 10px;
+}
+
+.form-fields mat-form-field {
+  width: 300px !important;
+  padding-right: 10px !important;
+} */
+
+.btn-approve {
+  /*background-color: #1976d2;*/
+  background-color: #39843c;
+  color: white;
+  border: none;
+  border-radius: 30%;
+  padding: 6px;
+  transition: background-color 0.3s ease, transform 0.2s ease-in-out;
+}
+
+.btn-approve:hover {
+  /*background-color: #1565c0;*/
+  background-color: #2f6c32;
+  transform: scale(1.2);
+}
+
+.btn-reject {
+  background-color: #d32f2f;
+  color: white;
+  border: none;
+  border-radius: 30%;
+  padding: 6px;
+  transition: background-color 0.3s ease, transform 0.2s ease-in-out;
+}
+
+.btn-reject:hover {
+  background-color: #b71c1c;
+  transform: scale(1.2);
+}
+
+.mat-icon {
+  height: 14px;
+  width: 14px;
+  font-size: 14px;
+}
+
+/*Ajusta el ancho del campo y centra el formulario*/
+.filter-input {
+  /*width: 25% !important;*/
+  margin: 1px !important;
+}
+
+.filter-container {
+  display: flex !important;
+  justify-content: flex-end !important;
+  align-items: center;
+  height: 30px !important;
+  padding-left: 10px !important;
+  padding-right: 10px !important;
+  margin: 0px !important;
+  /*width: 60% !important;*/
+  /* Elimina relleno extra / margin: 0; / Elimina márgenes adicionales */
+}
+
+.filter-container .filter-input {
+  /* max-width: 300px; Limita el ancho máximo */
+  margin-right: 8px; /* Espaciado opcional a la derecha */
+}
+
+.filter-container .filter-input mat-form-field {
+  width: 100% !important; /* Asegura que el input se ajuste al ancho máximo */
+}
+
+.filter-container .filter-input input {
+  font-size: 12px; /* Ajusta el tamaño del texto / padding: 4px 8px; / Reduce el relleno interno / height: 32px; / Ajusta la altura */
+}
+
+.custom-button-container {
+  display: flex !important;
+  justify-content: flex-end !important;
+  gap: 10px !important;
+  padding-left: 10px !important;
+  padding-right: 10px !important;
+  /*width: 40% !important;*/
+}
+.custom-button-container button {
+  margin: 0 !important;
+  padding-left: 10px !important;
+  padding-right: 10px !important;
+}
+.custom-button-container.expanded {
+  flex-wrap: nowrap !important;
+}
+
+.mat-elevation-z8 {
+  padding-left: 10px !important;
+  padding-right: 10px !important;
+}
+
+.custom-table {
+  font-size: 14px !important;
+  min-width: 1550px; /* Ajusta según la cantidad de columnas 
+  white-space: nowrap; /* Evita que el texto se divida en varias líneas */
+}
+
+.custom-table th,
+.custom-table td {
+  padding: 4px 8px !important;
+}
+
+.custom-table th {
+  font-weight: bold !important;
+  font-size: 13px !important;
+}
+
+.custom-table td {
+  font-size: 12px !important;
+}
+
+.table-container {
+  max-width: 100%;
+  margin: 20px auto;
+  padding: 20px;
+  overflow-x: auto;
+  background-color: #fff;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+}
+
+.title {
+  text-align: center;
+  font-size: 24px;
+  margin-bottom: 20px;
+}
+
+.right-text {
+  text-align: right;
+}
+
+.left-text {
+  text-align: left;
+}
+
+.center-text {
+  text-align: center;
+}
+
+.mat-footer-row {
+  font-weight: bold;
+  background-color: #f5f5f5;
+}
+
+.mat-table-resume {
+  width: 100% !important;
+  max-width: 1200px !important;
+  margin: 0 auto !important;
+}
+
+.mat-tab-group {
+  background-color: #f1f1f1;
+  border-radius: 8px;
+  padding: 10px 0;
+}
+
+.mat-tab-label {
+  color: #555;
+  font-size: 14px;
+}
+
+.mat-tab-label-active {
+  color: #1976d2;
+  font-weight: bold;
+  border-bottom: 3px solid #1976d2;
+  padding-bottom: 8px;
+}
+
+.mat-tab-body {
+  background-color: #ffffff;
+  padding: 15px;
+  border-radius: 5px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.toggle-button {
+  color: #ff7144;
+  font-size: 26px !important;
+  position: absolute;
+  transition: all 0.3s ease-in-out;
+  top: -10px;
+  right: -10px;
+  border-radius: 50%;
+  border: none;
+  font-size: 24px;
+  height: 41px;
+  min-width: 41px;
+  width: 41px;
+  padding: 0;
+  overflow: hidden;
+  box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.2);
+}
+
+.toggle-button:hover {
+  transform: scale(1.1);
+  /*
+  background: linear-gradient(135deg, #6610f2, #007bff);
+  transform: scale(1.1);
+  */
+}
+
+.toggle-button mat-icon {
+  font-size: 48px;
+}
+
+ 
+
+
+.btn-success { background-color: #4CAF50; } 
+
+.btn-success:hover { background-color: #388E3C;  } 
+
+.btn-success:active { background-color: #2C6B2F;  } 
+
+
+.btn-warning { background-color: #F57C00; } 
+
+.btn-warning:hover {  background-color: #FF9800;} 
+
+.btn-warning:active { background-color: #E65100;  } 
+
+
+.btn-danger { background-color: #F44336; } 
+
+.btn-danger:hover { background-color: #D32F2F;  } 
+
+.btn-danger:active { background-color: #C62828; } 
+
+
+.btn-info { background-color: #039BE5; } 
+
+.btn-info:hover { background-color: #00BCD4; } 
+
+.btn-info:active { background-color: #0288D1; } 
+
+
+
+.btn:focus { box-shadow: 0 0 0 3px rgba(255, 113, 68, 0.5); } 
+
+.btn:disabled { background-color: var(--brand-gray); color: var(--brand-white); cursor: not-allowed; box-shadow: none; } 
+
+.btn:not(:disabled):active { box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2); } 
+
+.sticky-column {
+  position: sticky;
+  right: 0;
+  background: white; /* O el color de fondo de tu tabla */
+  z-index: 2; /* Asegura que esté por encima de otras columnas */
+  box-shadow: -2px 0 5px rgba(0, 0, 0, 0.1); /* Efecto de separación */
+}
+
+th.sticky-column {
+  z-index: 3; /* Para que los encabezados se mantengan encima */
+}
+
+/* .check-row{
+  position: absolute;
+  margin: 0;
+  padding: 0;
+  opacity: 0;
+  cursor: inherit;
+  width: var(--mdc-checkbox-state-layer-size, 40px);
+  height: var(--mdc-checkbox-state-layer-size, 40px);
+  top: calc((var(--mdc-checkbox-state-layer-size, 40px) - var(--mdc-checkbox-state-layer-size, 40px)) / 2);
+  right: calc((var(--mdc-checkbox-state-layer-size, 40px) - var(--mdc-checkbox-state-layer-size, 40px)) / 2);
+  left: calc((var(--mdc-checkbox-state-layer-size, 40px) - var(--mdc-checkbox-state-layer-size, 40px)) / 2);
+} */
+
+tr.example-detail-row {
+  height: 0;
+}
+/* table, th, td {
+  border: 1px solid;
+}
+
+table {
+  width: 100%;
+}
+
+
+tr.example-element-row:not(.example-expanded-row):hover {
+  background: whitesmoke;
+}
+
+tr.example-element-row:not(.example-expanded-row):active {
+  background: #efefef;
+}
+
+.example-element-row td {
+  border-bottom-width: 0;
+}
+
+.example-element-detail {
+  overflow: hidden;
+  display: flex;
+}
+
+.example-element-diagram {
+  min-width: 80px;
+  border: 2px solid black;
+  padding: 8px;
+  font-weight: lighter;
+  margin: 8px 0;
+  height: 104px;
+}
+
+.example-element-symbol {
+  font-weight: bold;
+  font-size: 40px;
+  line-height: normal;
+}
+
+.example-element-description {
+  padding: 16px;
+}
+
+.example-element-description-attribution {
+  opacity: 0.5;
+} */
+
+.expand-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 0px;
+  background: white;
+  box-shadow: 0px 1px 3px rgba(0,0,0,0.2);
+}
+
+.expand-table th, .expand-table td {
+  padding: 8px 16px;
+  text-align: left;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.expand-table th {
+  background-color: #f5f5f5;
+  font-weight: 500;
+}

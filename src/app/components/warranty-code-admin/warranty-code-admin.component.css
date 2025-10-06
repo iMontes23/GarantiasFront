@@ -1,0 +1,147 @@
+:root {
+  --brand-primary: #ff7144;
+  --brand-gray: #44444433;
+  --brand-gray-2: #c7c7c7;
+  --brand-white: #f2f2f2;
+  --brand-accent: #ff7144;
+  --brand-info: #00bcd4;
+  --brand-success: #4caf50;
+  --brand-warning: #ff9800;
+  --brand-danger: #f44336;
+  --brand-rose: #e91e63;
+  --brand-inverse: #000000;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f4f4f4;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.form-container {
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  flex-wrap: wrap !important;
+  padding-left: 10px !important;
+  padding-right: 10px !important;
+  padding-top: 10px !important;
+}
+
+.custom-table {
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.input-edit {
+  width: 150px;
+  padding: 4px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+.actions-cell {
+  display: flex;
+  gap: 4px;
+  justify-content: center;
+}
+
+th,
+td {
+  padding: 4px 8px;
+}
+
+.error-message {
+  color: red;
+  font-size: 12px;
+}
+
+.btn {
+  background-color: var(--brand-primary);
+  color: var(--brand-white);
+  border: none;
+  padding: 10px 20px;
+  border-radius: 5px;
+  font-size: 16px;
+  transition: background-color 0.3s ease;
+}
+
+.btn:hover {
+  background-color: var(--brand-accent);
+}
+
+.btn-success {
+  background-color: var(--brand-success);
+  color: var(--brand-white);
+}
+
+.btn-success:hover {
+  background-color: var(--brand-success); 
+}
+
+.btn-danger {
+  background-color: var(--brand-danger);
+  color: var(--brand-white);
+}
+
+.btn-danger:hover {
+  background-color: var(--brand-danger);
+}
+
+.btn-warning {
+  background-color: var(--brand-warning);
+  color: var(--brand-white);
+}
+
+.btn-warning:hover {
+  background-color: var(--brand-warning);
+}
+
+.btn-info {
+  background-color: var(--brand-info);
+  color: var(--brand-white);
+}
+
+.btn-info:hover {
+  background-color: var(--brand-info);
+}
+
+.icon {
+  color: var(--brand-primary);
+  font-size: 20px;
+  transition: color 0.3s ease;
+}
+
+.icon:hover {
+  color: var(--brand-accent);
+}
+
+.icon-danger {
+  color: var(--brand-danger);
+}
+
+.icon-danger:hover {
+  color: var(--brand-danger);
+}
+
+.icon-success {
+  color: var(--brand-success);
+}
+
+.icon-success:hover {
+  color: var(--brand-success);
+}
+
+.mat-mdc-table {
+  min-width: 80% !important;
+  padding: 20px !important;
+}

@@ -1,0 +1,214 @@
+.btn-approve {
+  /*background-color: #1976d2;*/
+  background-color: #39843c;
+  color: white;
+  border: none;
+  border-radius: 30%;
+  padding: 6px;
+  transition: background-color 0.3s ease, transform 0.2s ease-in-out;
+}
+
+.btn-approve:hover {
+  /*background-color: #1565c0;*/
+  background-color: #2f6c32;
+  transform: scale(1.2);
+}
+
+.btn-reject {
+  background-color: #d32f2f;
+  color: white;
+  border: none;
+  border-radius: 30%;
+  padding: 6px;
+  transition: background-color 0.3s ease, transform 0.2s ease-in-out;
+}
+
+.btn-reject:hover {
+  background-color: #b71c1c;
+  transform: scale(1.2);
+}
+
+.mat-elevation-z8 {
+  padding-left: 10px !important;
+  padding-right: 10px !important;
+}
+
+.custom-table {
+  font-size: 14px !important;
+  min-width: 1550px; /* Ajusta según la cantidad de columnas */
+  white-space: nowrap; /* Evita que el texto se divida en varias líneas */
+}
+
+.custom-table th,
+.custom-table td {
+  padding: 4px 8px !important;
+}
+
+.custom-table th {
+  font-weight: bold !important;
+  font-size: 13px !important;
+}
+
+.custom-table td {
+  font-size: 12px !important;
+}
+
+.table-container {
+  max-width: 100%;
+  margin: 20px auto;
+  padding: 20px;
+  overflow-x: auto;
+  background-color: #fff;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+}
+
+.title {
+  text-align: center;
+  font-size: 24px;
+  margin-bottom: 20px;
+}
+
+.right-text {
+  text-align: right;
+}
+
+.left-text {
+  text-align: left;
+}
+
+.center-text {
+  text-align: center;
+}
+
+.mat-footer-row {
+  font-weight: bold;
+  background-color: #f5f5f5;
+}
+
+.mat-table-resume {
+  width: 100% !important;
+  max-width: 1200px !important;
+  margin: 0 auto !important;
+}
+
+.mat-tab-group {
+  background-color: #f1f1f1;
+  border-radius: 8px;
+  padding: 10px 0;
+}
+
+.mat-tab-label {
+  color: #555;
+  font-size: 14px;
+}
+
+.mat-tab-label-active {
+  color: #1976d2;
+  font-weight: bold;
+  border-bottom: 3px solid #1976d2;
+  padding-bottom: 8px;
+}
+
+.mat-tab-body {
+  background-color: #ffffff;
+  padding: 15px;
+  border-radius: 5px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+.toggle-button {
+  color: #ff7144;
+  font-size: 26px !important;
+  position: absolute;
+  transition: all 0.3s ease-in-out;
+  top: -10px;
+  right: -10px;
+  border-radius: 50%;
+  border: none;
+  font-size: 24px;
+  height: 41px;
+  min-width: 41px;
+  width: 41px;
+  padding: 0;
+  overflow: hidden;
+  box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.2);
+}
+
+.toggle-button:hover {
+  transform: scale(1.1);
+  /*
+  background: linear-gradient(135deg, #6610f2, #007bff);
+  transform: scale(1.1);
+  */
+}
+
+.toggle-button mat-icon {
+  font-size: 48px;
+}
+
+.sticky-column {
+  position: sticky;
+  right: 0;
+  background: white; /* O el color de fondo de tu tabla */
+  z-index: 2; /* Asegura que esté por encima de otras columnas */
+  box-shadow: -2px 0 5px rgba(0, 0, 0, 0.1); /* Efecto de separación */
+}
+
+th.sticky-column {
+  z-index: 3; /* Para que los encabezados se mantengan encima */
+}
+
+/* Colores de fila adicionales */
+.row-orange {
+  background-color: var(--brand-accent); /* #FF7144 */
+  color: white;
+}
+
+.row-light-orange {
+  background-color: #ffd4c2;
+  color: #000;
+}
+
+.row-info {
+  background-color: var(--brand-info); /* #00BCD4 */
+  color: white;
+}
+
+.row-success {
+  background-color: var(--brand-success); /* #4CAF50 */
+  color: white;
+}
+
+.row-warning {
+  background-color: var(--brand-warning); /* #FF9800 */
+  color: black;
+}
+
+.row-danger {
+  background-color: var(--brand-danger); /* #F44336 */
+  color: white;
+}
+
+.row-rose {
+  background-color: var(--brand-rose); /* #E91E63 */
+  color: white;
+}
+
+.row-inverse {
+  background-color: var(--brand-inverse); /* #000000 */
+  color: white;
+}
+
+.row-light {
+  background-color: var(--brand-white); /* #F2F2F2 */
+  color: black;
+}
+
+.row-gray {
+  background-color: var(--brand-gray-2); /* #c7c7c7 */
+  color: black;
+}
+
+.titlejk {
+  font-size: 1.25rem !important;
+}

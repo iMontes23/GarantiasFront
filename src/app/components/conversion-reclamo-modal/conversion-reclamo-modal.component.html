@@ -1,0 +1,28 @@
+<h2 mat-dialog-title>Conversión de DLS a MXN</h2>
+
+<mat-dialog-content>
+    <mat-form-field class="w-100">
+        <mat-label>Tipo de cambio</mat-label>
+        <input matInput type="number" [(ngModel)]="tipoCambio" (blur)="tipoCambio = redondear(tipoCambio)"required />
+
+    </mat-form-field>
+
+    <div *ngIf="mostrarErrorTipoCambio" class="custom-error">
+        Introduce el tipo de cambio
+    </div>
+
+    <mat-form-field class="w-100">
+        <mat-label>Fuente</mat-label>
+        <input matInput [(ngModel)]="fuente" required />
+    </mat-form-field>
+
+    <div *ngIf="mostrarErrorFuente" class="custom-error">
+        Introduce la fuente del tipo de cambio
+    </div>
+
+</mat-dialog-content>
+
+<mat-dialog-actions align="end"> 
+  <button mat-button (click)="cancelar()">Cancelar</button> 
+  <button mat-button color="primary" (click)="confirmar()">Confirmar</button> 
+</mat-dialog-actions> 

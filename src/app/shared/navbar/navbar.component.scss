@@ -1,0 +1,63 @@
+@import '../../../assets/scss/core/variables';
+
+.navbar-color {
+  color: $brand-primary;
+  background-color: $white !important;
+  --bs-navbar-padding-y: 0;
+}
+
+.collapse-action {
+  background-color: $brand-white;
+  color: $brand-primary;
+}
+
+img {
+  width: 260px;
+  gap: 10px;
+  opacity: 0px;
+}
+
+.search-box {
+  margin-left: 0.8rem;
+  height: 27px;
+  display: flex;
+  align-items: center;
+}
+
+.search-box i {
+  margin-right: 0px;
+  font-size: 18px;
+}
+
+.search-box mat-form-field {
+  min-width: 400px;
+  margin-bottom: 0;
+  color: $brand-primary;
+}
+
+input#mat-input-0,
+mat-label,
+mat-form-field-underline {
+  color: $brand-primary;
+}
+
+:host ::ng-deep .mdc-line-ripple::before,
+.mdc-line-ripple::after {
+  border-bottom-color: $brand-primary !important;
+}
+
+:host ::ng-deep .mdc-text-field--focused {
+
+  .mdc-line-ripple.mdc-line-ripple--active::before,
+  .mdc-line-ripple.mdc-line-ripple--active::after {
+    border-bottom-color: $brand-primary !important;
+  }
+}
+
+:host ::ng-deep .mdc-text-field--filled:not(.mdc-text-field--disabled) .mdc-text-field__input {
+  caret-color: $brand-primary !important;
+}
+
+::ng-deep .mat-mdc-optgroup-label .mdc-list-item__primary-text {
+  width: 100%;
+}

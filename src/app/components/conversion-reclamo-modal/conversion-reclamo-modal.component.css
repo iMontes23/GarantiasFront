@@ -1,0 +1,10 @@
+.custom-error { 
+    font-size: 12px; 
+    /*color: #f44336; */
+    /* mismo rojo que Angular Material */ 
+    /*margin-top: 4px; */
+    margin-left: 2px; 
+    display: block; 
+    line-height: 1.2; 
+    color: var(--mat-form-field-error-text-color, var(--mat-app-error));
+} 

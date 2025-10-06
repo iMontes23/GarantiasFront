@@ -1,0 +1,430 @@
+<mat-card>
+  <form [formGroup]="stateForm">
+    <div class="form-container" style="padding-bottom: 10px !important;">
+      <button mat-icon-button (click)="toggleCollapse()" class="toggle-button">
+        <!--class="btn" [ngClass]="isCollapsed ? 'btn-danger' : 'btn-primary'"-->
+        <!--<mat-icon>{{isCollapsed ? 'close': 'filter_list'}}</mat-icon>-->
+        <i
+          [ngClass]="
+            isCollapsed
+              ? 'fa fa-chevron-circle-up'
+              : 'fa fa-chevron-circle-down'
+          "
+        ></i>
+
+        <!--{{ isCollapsed ? 'Ocultar Filtros' : 'Mostrar Filtros' }}-->
+      </button>
+    </div>
+    <div
+      class="form-container"
+      [@fadeInOut]="isCollapsed ? 'visible' : 'hidden'"
+      *ngIf="isCollapsed"
+    >
+      <div class="form-fields">
+        <mat-form-field >
+          <mat-label>Distribuidor</mat-label>
+          <mat-select 
+            formControlName="distribuidorSelect"
+            [(ngModel)]="selectedDistribuidor"
+            (selectionChange)="onSelectChangeDealer($event)"
+            placeholder="Selecciona un distribuidor"
+          >
+            <mat-option [value]="0">Todos los distribuidores</mat-option>
+            @for (option of listDistribuidores; track option) {
+            <mat-option [value]="option.value">{{ option.text }}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field>
+          <mat-label>Sucursal</mat-label>
+          <mat-select
+            formControlName="sucursalSelect"
+            [(ngModel)]="selectedBranch"
+          >
+            <mat-option [value]="-1">Todas las sucursales</mat-option>
+            @for (option of listBranch; track option) {
+            <mat-option [value]="option.value">{{ option.text }}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+        
+        <mat-form-field>
+          <mat-label>Año</mat-label>
+          <mat-select
+            formControlName="yearSelect"
+            (selectionChange)="onYearChange($event.value)"
+          >
+            <mat-option [value]="0">Todos los años</mat-option>
+            @for (option of listYears; track option) {
+            <mat-option [value]="option.value">{{ option.text }}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field> 
+          <mat-label>Semana</mat-label> 
+          <mat-select formControlName="semanaSelect" [(ngModel)]="selectedWeek" (selectionChange)="onWeekChange($event.value)"> 
+          <mat-option [value]="0">Todas las semanas</mat-option> 
+            @for (option of listWeeks; track option) { 
+              <mat-option [value]="option.value">{{ option.text }}</mat-option> 
+            } 
+          </mat-select> 
+          <button 
+            mat-icon-button 
+            matSuffix 
+            [matTooltip]="weekRangeTooltip" 
+            matTooltipPosition="above" 
+            disableRipple 
+            [disabled]="selectedWeek === 0" 
+            style="font-size: 12px; color: #1976d2;"
+          > 
+            <mat-icon>info</mat-icon> 
+          </button> 
+        </mat-form-field> 
+
+        <mat-form-field>
+          <mat-label>Codigo de garantía</mat-label>
+          <mat-select formControlName="wcSelect"  multiple (selectionChange)="onWcSelectionChange($event)">
+            <mat-option [value]="0">Todos los codigos de garantía</mat-option>
+            @for (option of listWcs; track option) {
+            <mat-option [value]="option.value">{{ option.text }}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field>
+          <mat-label>Estatus</mat-label>
+          <mat-select
+            formControlName="estatusSelect"
+            [(ngModel)]="selectedStatus"
+            (selectionChange)="validateToExport()"
+          >
+            <mat-option [value]="0">Todos los estatus</mat-option>
+            @for (option of listStatus; track option) {
+            <mat-option [value]="option.value">{{ option.text }}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+      </div>
+    </div>
+    
+    <div
+      class="form-container"
+      [@fadeInOut]="isCollapsed ? 'visible' : 'hidden'"
+      *ngIf="isCollapsed"
+    >
+      <div class="custom-button-container">
+        
+        <mat-form-field class="filter-input">
+          <mat-label class="mat-tab-label">Filtrar</mat-label>
+          <input
+            matInput
+            formControlName="filterInput"
+            [(ngModel)]="filterValue"
+            (keyup)="applyfilter($event)"
+            placeholder="Filtrar..."
+          />
+        </mat-form-field>
+      </div>
+      <div class="filter-container">
+        <div class="btn-toolbar d-flex flex-wrap gap-2 mt-2 mt-md-0"> 
+
+          <button mat-raised-button color="accent" (click)="btnFiltrar()" matTooltip="Consultar datos según los filtros"> 
+            <mat-icon>search</mat-icon> 
+            <span class="ml-1">Consultar</span> 
+          </button> 
+
+          <button mat-raised-button color="warn" (click)="initialLoad()" matTooltip="Limpiar filtros y datos"> 
+            <mat-icon>clear</mat-icon> 
+            <span class="ml-1">Limpiar</span> 
+          </button> 
+
+          <button mat-raised-button color="primary" (click)="procesarSeleccionados()" matTooltip="Aprobar seleccionados"> 
+            <mat-icon>check_circle</mat-icon> 
+            <span class="ml-1">Aprobar</span> 
+          </button> 
+
+          <button 
+            mat-raised-button 
+            color="success" 
+            (click)="exportToExcel()" 
+            [disabled]="isExportEnabled" 
+            matTooltip="Descargar Excel con reclamos aprobados" 
+          > 
+            <mat-icon>file_download</mat-icon> 
+            <span class="ml-1">Excel</span> 
+          </button> 
+
+          <button mat-raised-button color="primary" (click)="mostrarSemaforo()" matTooltip="Leyenda del semáforo"> 
+            <mat-icon>info</mat-icon> 
+            <span class="ml-1">Semáforo</span> 
+          </button> 
+
+        </div> 
+      </div>
+    </div>
+    
+    <mat-tab-group mat-stretch-tabs="false">
+      <mat-tab label="Reclamos">
+        <!--<mat-card-content>Reclamos</mat-card-content>-->
+        <div class="form-container">
+          <table
+            mat-table
+            [dataSource]="listMatDataSource"
+            class="custom-table"
+            matSort
+          >
+
+          <ng-container matColumnDef="select">   
+            <th mat-header-cell *matHeaderCellDef>   
+              <mat-checkbox   
+                (change)="masterToggle()"   
+                [checked]="isAllSelected()"   
+                [indeterminate]="selection.hasValue() && !isAllSelected()">   
+              </mat-checkbox>   
+            </th>   
+          
+            <td mat-cell *matCellDef="let row">   
+              <mat-checkbox   
+                (click)="$event.stopPropagation()"   
+                (change)="toggleSelection(row)"   
+                [checked]="selection.isSelected(row)"   
+                [disabled]="!esSeleccionable(row)">   
+              </mat-checkbox>   
+            </td>   
+          
+
+          </ng-container> 
+            <ng-container matColumnDef="id">
+              <th mat-header-cell *matHeaderCellDef>ID</th>
+              <td mat-cell *matCellDef="let element">{{ element.id }}</td>
+            </ng-container>
+            <ng-container matColumnDef="delaer">
+              <th mat-header-cell *matHeaderCellDef mat-sort-header>
+                Distribuidor
+              </th>
+              <td mat-cell *matCellDef="let element">{{ element.dealer }}</td>
+            </ng-container>
+
+            <ng-container matColumnDef="branch">
+              <th mat-header-cell *matHeaderCellDef mat-sort-header>Sucursal</th>
+              <td mat-cell *matCellDef="let element">{{ element.branch }}</td>
+            </ng-container>
+
+            <ng-container matColumnDef="country">
+              <th mat-header-cell *matHeaderCellDef mat-sort-header>Pais</th>
+              <td mat-cell *matCellDef="let element">{{ element.country }}</td>
+            </ng-container>
+
+            <ng-container matColumnDef="year">
+              <th mat-header-cell *matHeaderCellDef>Año</th>
+              <td mat-cell *matCellDef="let element">{{ element.year }}</td>
+            </ng-container>
+
+            <ng-container matColumnDef="weekYear">
+              <th mat-header-cell *matHeaderCellDef>Semana</th>
+              <td mat-cell *matCellDef="let element">{{ element.weekYear }}</td>
+            </ng-container>
+
+            <ng-container matColumnDef="claim">
+              <th mat-header-cell *matHeaderCellDef>Reclamo</th>
+              <td mat-cell *matCellDef="let element">{{ element.claim }}</td>
+            </ng-container>
+
+            <ng-container matColumnDef="vin">
+              <th mat-header-cell *matHeaderCellDef>VIN</th>
+              <td mat-cell *matCellDef="let element">{{ element.vin }}</td>
+            </ng-container>
+
+            <ng-container matColumnDef="wc">
+              <th mat-header-cell *matHeaderCellDef>WC</th>
+              <td mat-cell *matCellDef="let element">{{ element.wc }}</td>
+            </ng-container>
+
+            <ng-container matColumnDef="description">
+              <th mat-header-cell *matHeaderCellDef>Descripción</th>
+              <td mat-cell *matCellDef="let element">
+                {{ element.description }}
+              </td>
+            </ng-container>
+
+            <ng-container matColumnDef="status">
+              <th mat-header-cell *matHeaderCellDef mat-sort-header="status">Estatus</th>
+              <td mat-cell *matCellDef="let element" 
+              [ngStyle]="{'background-color': element.color}" >{{ element.status }}</td>
+            </ng-container>
+
+            <ng-container matColumnDef="reason">
+              <th mat-header-cell *matHeaderCellDef>Motivo</th>
+              <td mat-cell *matCellDef="let element">{{ element.reason }}</td>
+            </ng-container>
+
+            <ng-container matColumnDef="descriptionReason">
+              <th mat-header-cell *matHeaderCellDef>Comentario</th>
+              <td mat-cell *matCellDef="let element">{{ element.descriptionReason }}</td>
+            </ng-container>
+
+            <ng-container matColumnDef="subtotal">
+              <th mat-header-cell *matHeaderCellDef>Subtotal</th>
+              <td mat-cell *matCellDef="let element">
+                {{ element.subtotal | currency : "MXN" : "symbol" : "1.2-2" }}
+              </td>
+            </ng-container>
+
+            <ng-container matColumnDef="acciones">
+              <th mat-header-cell *matHeaderCellDef class="sticky-column">Acciones</th>
+              <td mat-cell *matCellDef="let element" class="sticky-column">
+                <button
+                  mat-icon-button
+                  class="btn-approve"
+                  (click)="btnAprobar(element)"
+                  *ngIf="
+                    element.cd_Status === 1 && profileUser === 'Distribuidor' && element.esProcesable > 0 || 
+                    element.cd_Status === 1 && profileUser === 'Administrador' && element.esProcesable === 0
+                  "
+                >
+                  <mat-icon>check_circle</mat-icon>
+                </button>
+                <button
+                  mat-icon-button
+                  class="btn-reject"
+                  (click)="openDialog(element)"
+                  *ngIf="
+                    element.cd_Status === 1 &&
+                    profileUser === 'Distribuidor' && element.esProcesable > 0
+                  "
+                >
+                  <mat-icon>cancel</mat-icon>
+                </button>
+                <button
+                  mat-icon-button
+                  class="btn-approve"
+                  (click)="btnDeshacer(element)"
+                  *ngIf="
+                    element.cd_Status === 3  &&
+                    profileUser === 'Administrador' && element.esProcesable > 0
+                  "
+                >
+                  <mat-icon>undo</mat-icon>
+                </button>
+              </td>
+            </ng-container>
+
+            <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+            <tr mat-row *matRowDef="let row; columns: displayedColumns">
+          </tr>
+          </table>
+
+          <mat-paginator
+            [pageSizeOptions]="[5, 10, 20]"
+            showFirstLastButtons
+          >
+          </mat-paginator>
+        </div>
+      </mat-tab>
+
+      <mat-tab label="Resumen de totales">
+        <div class="form-container">
+          <div class="table-container">
+            <mat-card class="tabla-card">
+              <table
+                mat-table
+                [dataSource]="resumenDataSource"
+                class="mat-table-resume"
+              >
+                <ng-container matColumnDef="wc">
+                  <th mat-header-cell *matHeaderCellDef class="center-text">
+                    WC
+                  </th>
+                  <td mat-cell *matCellDef="let element" class="left-text">
+                    {{ element.wc }}
+                  </td>
+                  <td mat-footer-cell *matFooterCellDef class="left-text">
+                    <strong>Total:</strong>
+                  </td>
+                </ng-container>
+
+                <ng-container matColumnDef="subtotal">
+                  <th mat-header-cell *matHeaderCellDef class="center-text">
+                    Subtotal
+                  </th>
+                  <td mat-cell *matCellDef="let element" class="right-text">
+                    {{
+                      element.subtotal | currency : "MXN" : "symbol" : "1.2-2"
+                    }}
+                  </td>
+                  <td mat-footer-cell *matFooterCellDef class="right-text">
+                    <strong>{{
+                      getTotal("subtotal")
+                        | currency : "MXN" : "symbol" : "1.2-2"
+                    }}</strong>
+                  </td>
+                </ng-container>
+
+                <ng-container matColumnDef="iva">
+                  <th mat-header-cell *matHeaderCellDef class="center-text">
+                    Iva
+                  </th>
+                  <td mat-cell *matCellDef="let element" class="right-text">
+                    {{ element.iva | currency : "MXN" : "symbol" : "1.2-2" }}
+                  </td>
+                  <td mat-footer-cell *matFooterCellDef class="right-text">
+                    <strong>
+                      {{
+                        getTotal("iva") | currency : "MXN" : "symbol" : "1.2-2"
+                      }}</strong
+                    >
+                  </td>
+                </ng-container>
+
+                <ng-container matColumnDef="total">
+                  <th mat-header-cell *matHeaderCellDef class="center-text">
+                    Total
+                  </th>
+                  <td mat-cell *matCellDef="let element" class="right-text">
+                    {{ element.total | currency : "MXN" : "symbol" : "1.2-2" }}
+                  </td>
+                  <td mat-footer-cell *matFooterCellDef class="right-text">
+                    <strong>
+                      {{
+                        getTotal("total")
+                          | currency : "MXN" : "symbol" : "1.2-2"
+                      }}</strong
+                    >
+                  </td>
+                </ng-container>
+
+                <ng-container matColumnDef="moneda">
+                  <th mat-header-cell *matHeaderCellDef class="center-text">
+                    Moneda
+                  </th>
+                  <td mat-cell *matCellDef="let element" class="center-text">
+                    {{ element.wc === '55' ? 'MXN' : 'USD' }} 
+                  </td>
+                   <td mat-footer-cell *matFooterCellDef class="center-text">
+                    <strong></strong
+                    >
+                  </td>
+                </ng-container>
+
+                <tr
+                  mat-header-row
+                  *matHeaderRowDef="displayedResumeColumns"
+                ></tr>
+                <tr
+                  mat-row
+                  *matRowDef="let row; columns: displayedResumeColumns"
+                ></tr>
+                <tr
+                  mat-footer-row
+                  *matFooterRowDef="displayedResumeColumns"
+                ></tr>
+              </table>
+            </mat-card>
+          </div>
+        </div>
+      </mat-tab>
+    </mat-tab-group>
+  </form>
+</mat-card>
